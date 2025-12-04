@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>CORS Test Page</title>
+</head>
+<body>
+<h2>CORS Test</h2>
+<p>Click the button to test CORS for your public API.</p>
+
+<button onclick="testCors()">Run CORS Test</button>
+
+<pre id="output"></pre>
+
+<script>
+function testCors() {
+  const url = "https://kube-nightlybuild-dev.cidaas.de"; // <-- replace this
+
+  fetch(url, {
+    method: "GET",
+    credentials: "include"
+  })
+  .then(response => {
+    document.getElementById("output").textContent =
+      "CORS Allowed ✔\n\n" +
+      JSON.stringify({
+        status: response.status,
+        ok: response.ok,
+        headers: Object.fromEntries(response.headers.entries())
+      }, null, 2);
+  })
+  .catch(error => {
+    document.getElementById("output").textContent =
+      "CORS Blocked ✖\n\n" + error;
+  });
+}
+</script>
+
+</body>
+</html>
